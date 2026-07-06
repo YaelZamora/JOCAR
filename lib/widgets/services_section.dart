@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:jocar_web/constants.dart';
+import 'package:jocar_web/screens/capital_humano_screen.dart';
+import 'package:jocar_web/screens/ingenieria_screen.dart';
+import 'package:jocar_web/screens/tecnologia_ia_screen.dart';
 import 'package:jocar_web/widgets/division_card.dart';
 import 'package:jocar_web/widgets/amisi_logo.dart';
 
@@ -95,6 +98,7 @@ class ServicesSection extends StatelessWidget {
                             title: 'Capital Humano',
                             description:
                                 'Desarrollo de habilidades y capacitación técnica de alto nivel.',
+                            view: CapitalHumanoScreen(),
                           ),
                         ),
                         const SizedBox(width: 32),
@@ -106,6 +110,7 @@ class ServicesSection extends StatelessWidget {
                             title: 'Ingeniería',
                             description:
                                 'Mantenimiento industrial e innovación en maquinaria de precisión.',
+                            view: IngenieriaScreen(),
                           ),
                         ),
                         const SizedBox(width: 32),
@@ -117,6 +122,7 @@ class ServicesSection extends StatelessWidget {
                             title: 'Tecnología e IA',
                             description:
                                 'Digitalización de procesos y aplicación de Inteligencia Artificial.',
+                            view: TecnologiaIaScreen(),
                           ),
                         ),
                       ],
@@ -130,6 +136,7 @@ class ServicesSection extends StatelessWidget {
                           title: 'Capital Humano',
                           description:
                               'Desarrollo de habilidades y capacitación técnica de alto nivel.',
+                          view: CapitalHumanoScreen(),
                         ),
                         const SizedBox(height: 32),
                         DivisionCard(
@@ -139,6 +146,7 @@ class ServicesSection extends StatelessWidget {
                           title: 'Ingeniería',
                           description:
                               'Mantenimiento industrial e innovación en maquinaria de precisión.',
+                          view: IngenieriaScreen(),
                         ),
                         const SizedBox(height: 32),
                         DivisionCard(
@@ -148,6 +156,7 @@ class ServicesSection extends StatelessWidget {
                           title: 'Tecnología e IA',
                           description:
                               'Digitalización de procesos y aplicación de Inteligencia Artificial.',
+                          view: TecnologiaIaScreen(),
                         ),
                       ],
                     ),

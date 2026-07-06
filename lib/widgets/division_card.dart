@@ -6,6 +6,7 @@ class DivisionCard extends StatefulWidget {
   final IconData icon;
   final String title;
   final String description;
+  final Widget view;
 
   const DivisionCard({
     super.key,
@@ -13,6 +14,7 @@ class DivisionCard extends StatefulWidget {
     required this.icon,
     required this.title,
     required this.description,
+    required this.view,
   });
 
   @override
@@ -153,22 +155,30 @@ class _DivisionCardState extends State<DivisionCard> {
                     AnimatedSlide(
                       offset: _isHovered ? const Offset(0.05, 0) : Offset.zero,
                       duration: const Duration(milliseconds: 300),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'EXPLORAR DIVISIÓN',
-                            style: labelSmStyle(
+                      child: GestureDetector(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (BuildContext context) => widget.view,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'EXPLORAR DIVISIÓN',
+                              style: labelSmStyle(
+                                color: _isHovered ? Colors.white : colorPrimary,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.arrow_outward,
+                              size: 14,
                               color: _isHovered ? Colors.white : colorPrimary,
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_outward,
-                            size: 14,
-                            color: _isHovered ? Colors.white : colorPrimary,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ],

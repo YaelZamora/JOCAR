@@ -11,6 +11,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final bool _isScrolled = false;
+  late final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -23,10 +31,14 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           // Main Scrollable Content
           SingleChildScrollView(
+            controller: _scrollController,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                HeroSection(isDesktop: isDesktop),
+                HeroSection(
+                  isDesktop: isDesktop,
+                  scrollController: _scrollController,
+                ),
                 IdentitySection(isDesktop: isDesktop),
                 ServicesSection(isDesktop: isDesktop),
                 CTASection(isDesktop: isDesktop, onContactTap: () {}),
