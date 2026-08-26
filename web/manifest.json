@@ -1,11 +1,11 @@
 {
-    "name": "jocar_web",
-    "short_name": "jocar_web",
+    "name": "JOCAR",
+    "short_name": "JOCAR",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#003298",
+    "theme_color": "#003298",
+    "description": "JOCAR - Soluciones Integrales en Ingeniería, Capital Humano y Tecnología",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

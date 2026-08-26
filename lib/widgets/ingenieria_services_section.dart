@@ -68,8 +68,7 @@ class IngenieriaServicesSection extends StatelessWidget {
                                 crossAxisCount: 2,
                                 crossAxisSpacing: 24,
                                 mainAxisSpacing: 24,
-                                mainAxisExtent:
-                                    390, // Set height to avoid layout overflows
+                                mainAxisExtent: 520, // Accommodates all items comfortably
                               ),
                           itemCount: services.length,
                           itemBuilder: (context, index) {
@@ -84,7 +83,7 @@ class IngenieriaServicesSection extends StatelessWidget {
                       ),
                     ],
                   );
-                } else {
+                } else if (isTablet) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -93,13 +92,37 @@ class IngenieriaServicesSection extends StatelessWidget {
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: isTablet ? 2 : 1,
-                          crossAxisSpacing: 24,
-                          mainAxisSpacing: 24,
-                          mainAxisExtent: 380,
-                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 24,
+                              mainAxisSpacing: 24,
+                              mainAxisExtent: 540,
+                            ),
                         itemCount: services.length,
+                        itemBuilder: (context, index) {
+                          final service = services[index];
+                          return IngenieriaServiceCard(
+                            title: service['title'],
+                            icon: service['icon'],
+                            items: List<String>.from(service['items']),
+                          );
+                        },
+                      ),
+                    ],
+                  );
+                } else {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      leftColumn,
+                      const SizedBox(height: 48),
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: services.length,
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(height: 20),
                         itemBuilder: (context, index) {
                           final service = services[index];
                           return IngenieriaServiceCard(

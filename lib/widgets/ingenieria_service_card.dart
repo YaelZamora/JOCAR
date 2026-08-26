@@ -63,12 +63,13 @@ class _IngenieriaServiceCardState extends State<IngenieriaServiceCard> {
             // Card Content
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 // Icon wrapper box
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
-                  width: 64,
-                  height: 64,
+                  width: 58,
+                  height: 58,
                   decoration: BoxDecoration(
                     color: _isHovered ? colorPrimary.withValues(alpha: 0.08) : colorSurfaceContainer,
                     borderRadius: BorderRadius.circular(8),
@@ -76,42 +77,47 @@ class _IngenieriaServiceCardState extends State<IngenieriaServiceCard> {
                   alignment: Alignment.center,
                   child: Icon(
                     widget.icon,
-                    size: 32,
+                    size: 28,
                     color: colorPrimary,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
                 // Card title
                 Text(
                   widget.title,
-                  style: headlineMdStyle(color: colorPrimary),
+                  style: headlineMdStyle(
+                    color: colorPrimary,
+                    fontSize: 22,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 // Card bullet list
-                Expanded(
-                  child: ListView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: widget.items.length,
-                    itemBuilder: (context, idx) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '• ',
-                              style: bodyMdStyle(color: colorOnSurfaceVariant),
-                            ),
-                            Expanded(
-                              child: Text(
-                                widget.items[idx],
-                                style: bodyMdStyle(color: colorOnSurfaceVariant),
-                              ),
-                            ),
-                          ],
+                ...widget.items.map(
+                  (item) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3.5),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(top: 7, right: 10),
+                          width: 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            color: colorSecondary,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      );
-                    },
+                        Expanded(
+                          child: Text(
+                            item,
+                            style: bodyMdStyle(
+                              color: colorOnSurfaceVariant,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
