@@ -169,7 +169,7 @@ class FooterSection extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Aguascalientes, MX',
+                            'Aguascalientes,MX',
                             style: labelSmStyle(
                               color: Colors.white.withValues(alpha: 0.6),
                             ),
