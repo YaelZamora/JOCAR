@@ -3,6 +3,8 @@ import 'package:jocar_web/constants.dart';
 import 'package:jocar_web/widgets/tecnologia_ia_software_card.dart';
 import 'package:jocar_web/widgets/tecnologia_ia_mobile_card.dart';
 import 'package:jocar_web/widgets/tecnologia_ia_platforms_card.dart';
+import 'package:jocar_web/widgets/tecnologia_ia_ai_agents_card.dart';
+import 'package:jocar_web/widgets/tecnologia_ia_vr_card.dart';
 
 class TecnologiaIaServicesSection extends StatelessWidget {
   final bool isDesktop;
@@ -45,18 +47,18 @@ class TecnologiaIaServicesSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Software & Mobile Row / Column
+                // 1. Software & Mobile Row / Column
                 if (isDesktop)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        flex: 8,
+                        flex: 7,
                         child: TecnologiaIaSoftwareCard(isDesktop: isDesktop),
                       ),
                       const SizedBox(width: elementGap),
                       Expanded(
-                        flex: 4,
+                        flex: 5,
                         child: TecnologiaIaMobileCard(isDesktop: isDesktop),
                       ),
                     ],
@@ -70,7 +72,34 @@ class TecnologiaIaServicesSection extends StatelessWidget {
                     ],
                   ),
                 const SizedBox(height: elementGap),
-                // Platforms Section (Full width)
+
+                // 2. AI Agents & VR Simulation Row / Column
+                if (isDesktop)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 6,
+                        child: TecnologiaIaAiAgentsCard(isDesktop: isDesktop),
+                      ),
+                      const SizedBox(width: elementGap),
+                      Expanded(
+                        flex: 6,
+                        child: TecnologiaIaVrCard(isDesktop: isDesktop),
+                      ),
+                    ],
+                  )
+                else
+                  Column(
+                    children: [
+                      TecnologiaIaAiAgentsCard(isDesktop: isDesktop),
+                      const SizedBox(height: elementGap),
+                      TecnologiaIaVrCard(isDesktop: isDesktop),
+                    ],
+                  ),
+                const SizedBox(height: elementGap),
+
+                // 3. Platforms Section (Full width)
                 TecnologiaIaPlatformsCard(isDesktop: isDesktop),
               ],
             ),

@@ -29,7 +29,7 @@ class _IsoCardState extends State<IsoCard> {
             ),
           ],
         ),
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(28),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,64 +37,109 @@ class _IsoCardState extends State<IsoCard> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Certificaciones',
-                  style: headlineMdStyle(color: Colors.white),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.verified_user_outlined,
+                      color: colorSecondaryContainer,
+                      size: 24,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Asesoría en Normas ISO',
+                      style: headlineMdStyle(color: Colors.white).copyWith(
+                        fontSize: 20,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 Text(
-                  'Garantizamos la excelencia operativa bajo estándares internacionales.',
+                  'Acompañamiento y preparación integral para certificar procesos en estándares internacionales.',
                   style: bodyMdStyle(
-                    color: Colors.white.withValues(alpha: 0.8),
+                    color: Colors.white.withValues(alpha: 0.85),
+                    fontSize: 13.5,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 40),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.2),
-                  width: 1,
+            const SizedBox(height: 16),
+            Column(
+              children: [
+                _buildIsoItem(
+                  icon: Icons.verified_outlined,
+                  code: 'ISO 9001:2015',
+                  name: 'Gestión de la Calidad',
                 ),
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.verified,
-                    color: colorSecondaryContainer,
-                    size: 36,
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'ISO 9001 - 2015',
-                          style: bodyMdStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ).copyWith(fontSize: 18.0),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Sistema de Gestión de Calidad',
-                          style: labelSmStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                const SizedBox(height: 10),
+                _buildIsoItem(
+                  icon: Icons.eco_outlined,
+                  code: 'ISO 14001:2015',
+                  name: 'Gestión Ambiental',
+                ),
+                const SizedBox(height: 10),
+                _buildIsoItem(
+                  icon: Icons.health_and_safety_outlined,
+                  code: 'ISO 45001:2018',
+                  name: 'Seguridad y Salud en el Trabajo',
+                ),
+              ],
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildIsoItem({
+    required IconData icon,
+    required String code,
+    required String name,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.15),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            color: colorSecondaryContainer,
+            size: 20,
+          ),
+          const SizedBox(width: 10),
+          Text(
+            code,
+            style: bodyMdStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 13,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            width: 1,
+            height: 14,
+            color: Colors.white.withValues(alpha: 0.3),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              name,
+              style: labelSmStyle(
+                color: Colors.white.withValues(alpha: 0.8),
+                fontSize: 12,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
       ),
     );
   }

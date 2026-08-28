@@ -125,7 +125,7 @@ class FooterSection extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          '© 2024 JOCAR Sistemas Integrales. Todos los derechos reservados.',
+                          '© 2025 JOCAR Sistemas Integrales. Todos los derechos reservados.',
                           style: labelSmStyle(
                             color: Colors.white.withValues(alpha: 0.6),
                           ),
@@ -140,7 +140,7 @@ class FooterSection extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Aguascalientes, MX',
+                            'Aguascalientes, México',
                             style: labelSmStyle(
                               color: Colors.white.withValues(alpha: 0.6),
                             ),
@@ -152,7 +152,7 @@ class FooterSection extends StatelessWidget {
                 : Column(
                     children: [
                       Text(
-                        '© 2024 JOCAR Sistemas Integrales. Todos los derechos reservados.',
+                        '© 2025 JOCAR Sistemas Integrales. Todos los derechos reservados.',
                         textAlign: TextAlign.center,
                         style: labelSmStyle(
                           color: Colors.white.withValues(alpha: 0.6),
@@ -169,7 +169,7 @@ class FooterSection extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Aguascalientes,MX',
+                            'Aguascalientes, México',
                             style: labelSmStyle(
                               color: Colors.white.withValues(alpha: 0.6),
                             ),

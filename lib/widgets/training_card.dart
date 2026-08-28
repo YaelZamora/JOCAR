@@ -63,7 +63,36 @@ class _TrainingCardState extends State<TrainingCard> {
                   'Capacitación y adiestramiento',
                   style: headlineMdStyle(color: colorPrimary),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
+                // Highlight badge for interactive simulators
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: colorSecondaryContainer.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: colorSecondary.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.videogame_asset_outlined,
+                        color: colorSecondary,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Con Simuladores Interactivos de Aprendizaje',
+                        style: labelSmStyle(
+                          color: colorSecondary,
+                        ).copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
                 LayoutBuilder(
                   builder: (context, constraints) {
                     final bool useHorizontalColumns =
@@ -76,8 +105,10 @@ class _TrainingCardState extends State<TrainingCard> {
                             child: Column(
                               children: [
                                 _buildCheckItem('Seguridad e higiene'),
-                                const SizedBox(height: 16),
+                                const SizedBox(height: 14),
                                 _buildCheckItem('Brigadas (STPS/PC)'),
+                                const SizedBox(height: 14),
+                                _buildCheckItem('Simulación práctica de emergencias'),
                               ],
                             ),
                           ),
@@ -86,8 +117,10 @@ class _TrainingCardState extends State<TrainingCard> {
                             child: Column(
                               children: [
                                 _buildCheckItem('Manejo de capital humano'),
-                                const SizedBox(height: 16),
+                                const SizedBox(height: 14),
                                 _buildCheckItem('Habilidades técnicas'),
+                                const SizedBox(height: 14),
+                                _buildCheckItem('Entrenamiento en simuladores 3D'),
                               ],
                             ),
                           ),
@@ -97,12 +130,14 @@ class _TrainingCardState extends State<TrainingCard> {
                       return Column(
                         children: [
                           _buildCheckItem('Seguridad e higiene'),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 14),
                           _buildCheckItem('Brigadas (STPS/PC)'),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 14),
                           _buildCheckItem('Manejo de capital humano'),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 14),
                           _buildCheckItem('Habilidades técnicas'),
+                          const SizedBox(height: 14),
+                          _buildCheckItem('Simuladores interactivos 3D'),
                         ],
                       );
                     }

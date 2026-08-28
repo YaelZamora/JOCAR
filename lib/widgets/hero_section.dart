@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:jocar_web/constants.dart';
 import 'package:jocar_web/widgets/faded_collage_image.dart';
@@ -8,9 +9,9 @@ import 'package:jocar_web/widgets/cut_corner_button.dart';
 
 /// The Hero section of the JOCAR website landing page.
 /// It features a centered brand logo, an asymmetric split layout
-/// with copy and call-to-action beveled buttons on the left, and a faded
-/// robotic automation arm visual on the right.
-class HeroSection extends StatelessWidget {
+/// with copy and call-to-action beveled buttons on the left, and a sliding
+/// faded carousel of industrial and tech imagery on the right.
+class HeroSection extends StatefulWidget {
   final bool isDesktop;
   final ScrollController? scrollController;
 
@@ -21,9 +22,49 @@ class HeroSection extends StatelessWidget {
   });
 
   @override
+  State<HeroSection> createState() => _HeroSectionState();
+}
+
+class _HeroSectionState extends State<HeroSection> {
+  int _currentImageIndex = 0;
+  Timer? _carouselTimer;
+
+  final List<String> _carouselImages = const [
+    'assets/ingenieria_2.jpg',
+    'assets/capital_humano_5.jpg',
+    'assets/agentes_ia.jpg',
+    'assets/realidad_virtual.jpg',
+    'assets/ingenieria_1.jpg',
+    'assets/capital_humano_3.jpg',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _startCarousel();
+  }
+
+  void _startCarousel() {
+    _carouselTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (mounted) {
+        setState(() {
+          _currentImageIndex =
+              (_currentImageIndex + 1) % _carouselImages.length;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _carouselTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Taller height parameters to comfortably accommodate logo, copy, buttons, and graphics
-    final double height = isDesktop ? 720.0 : 620.0;
+    final double height = widget.isDesktop ? 720.0 : 620.0;
 
     return Container(
       height: height,
@@ -39,32 +80,52 @@ class HeroSection extends StatelessWidget {
                 child: CustomPaint(painter: const TechGridPainter()),
               ),
 
-              // 2. Blueprint Background Graphic (Subtle watermark left)
-              Positioned(
-                left: 0,
-                top: 0,
-                width: isDesktop ? 500 : 250,
-                height: height * 0.7,
-                child: const FadedCollageImage(
-                  assetPath: 'assets/planos.png',
-                  fadeRight: 0.9,
-                  fadeBottom: 0.8,
-                  opacity: 0.2,
-                ),
-              ),
-
-              // 3. Robotic Arm Background Graphic (Right side)
+              // 2. Sliding & Fading Robotic / Industrial / Field Photo Carousel
+              // Images enter from the right, stay, and slide leftward into the open space while fading out
               Positioned(
                 right: 0,
-                top: isDesktop ? 40 : 120,
+                top: widget.isDesktop ? 40 : 120,
                 bottom: 0,
-                width: isDesktop ? height * 1.15 : 360,
-                child: const FadedCollageImage(
-                  assetPath: 'assets/automatizacion.png',
-                  fadeLeft: 0.9,
-                  fadeTop: 0.25,
-                  fadeBottom: 0.2,
-                  opacity: 0.8,
+                width: widget.isDesktop ? 820 : 420,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 1400),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  layoutBuilder: (Widget? currentChild, List<Widget> previousChildren) {
+                    return Stack(
+                      alignment: Alignment.centerRight,
+                      children: <Widget>[
+                        ...previousChildren,
+                        ?currentChild,
+                      ],
+                    );
+                  },
+                  transitionBuilder: (Widget child, Animation<double> animation) {
+                    final isIncoming =
+                        (child.key == ValueKey<int>(_currentImageIndex));
+                    final slideAnimation = Tween<Offset>(
+                      begin: isIncoming
+                          ? const Offset(0.35, 0.0)
+                          : const Offset(-0.80, 0.0),
+                      end: Offset.zero,
+                    ).animate(animation);
+
+                    return FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: slideAnimation,
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: FadedCollageImage(
+                    key: ValueKey<int>(_currentImageIndex),
+                    assetPath: _carouselImages[_currentImageIndex],
+                    fadeLeft: 0.9,
+                    fadeTop: 0.25,
+                    fadeBottom: 0.2,
+                    opacity: 0.85,
+                  ),
                 ),
               ),
 
@@ -73,31 +134,7 @@ class HeroSection extends StatelessWidget {
                 child: CustomPaint(painter: const TechNetworkPainter()),
               ),
 
-              // 5. Giant Watermark text "JOCAR" in the background
-              /*LayoutBuilder(
-                builder: (context, constraints) {
-                  final double w = constraints.maxWidth;
-                  final double h = constraints.maxHeight;
-                  return Positioned(
-                    left: w * 0.05,
-                    bottom: h * 0.05,
-                    child: IgnorePointer(
-                      child: Text(
-                        'JOCAR',
-                        style: TextStyle(
-                          fontSize: isDesktop ? 220 : 110,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: isDesktop ? -15 : -8,
-                          color: colorPrimary.withValues(alpha: 0.02),
-                          height: 0.8,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),*/
-
-              // 6. Foreground Content (Centered top logo, responsive split copy)
+              // 5. Foreground Content (Centered top logo, responsive split copy)
               Center(
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 1280),
@@ -111,7 +148,7 @@ class HeroSection extends StatelessWidget {
                       Center(
                         child: Image.asset(
                           'assets/logo.png',
-                          width: isDesktop ? 550.0 : 280.0,
+                          width: widget.isDesktop ? 550.0 : 280.0,
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -120,7 +157,7 @@ class HeroSection extends StatelessWidget {
                       Expanded(
                         child: LayoutBuilder(
                           builder: (context, constraints) {
-                            if (isDesktop) {
+                            if (widget.isDesktop) {
                               return Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
@@ -130,7 +167,7 @@ class HeroSection extends StatelessWidget {
                                   ),
                                   const Spacer(
                                     flex: 5,
-                                  ), // Spacer where the faded robotic arm is visible
+                                  ), // Spacer where the faded carousel is visible
                                 ],
                               );
                             } else {
@@ -228,8 +265,8 @@ class HeroSection extends StatelessWidget {
               verticalPadding: 16,
               horizontalPadding: 28,
               onPressed: () {
-                if (scrollController != null) {
-                  scrollController!.animateTo(
+                if (widget.scrollController != null) {
+                  widget.scrollController!.animateTo(
                     isDesktop
                         ? 1250.0
                         : 1550.0, // Approx offset to reach services section
@@ -245,8 +282,8 @@ class HeroSection extends StatelessWidget {
               verticalPadding: 16,
               horizontalPadding: 28,
               onPressed: () {
-                if (scrollController != null) {
-                  scrollController!.animateTo(
+                if (widget.scrollController != null) {
+                  widget.scrollController!.animateTo(
                     isDesktop
                         ? 680.0
                         : 600.0, // Approx offset to reach identity/mission section

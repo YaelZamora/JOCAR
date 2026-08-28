@@ -270,7 +270,7 @@ class _TecnologiaIaContactSectionState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'EMAIL',
+          'CORREO ELECTRÓNICO',
           style: labelSmStyle(
             color: colorOnSurface.withValues(alpha: 0.6),
           ),
@@ -283,7 +283,7 @@ class _TecnologiaIaContactSectionState
           decoration: InputDecoration(
             filled: true,
             fillColor: colorSurfaceContainerLow,
-            hintText: 'email@empresa.com',
+            hintText: 'correo@empresa.com',
             hintStyle: bodyMdStyle(
               color: colorOnSurfaceVariant.withValues(alpha: 0.4),
             ),
@@ -300,10 +300,10 @@ class _TecnologiaIaContactSectionState
           ),
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'Ingresa tu email';
+              return 'Por favor ingresa tu correo';
             }
             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-              return 'Email inválido';
+              return 'Correo electrónico inválido';
             }
             return null;
           },

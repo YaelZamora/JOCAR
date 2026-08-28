@@ -28,7 +28,7 @@ class IngenieriaServicesSection extends StatelessWidget {
         ),
         const SizedBox(height: 32),
         // Certifications/checks list
-        _buildCheckItem('Certificación de Calidad ISO'),
+        _buildCheckItem('Alineación y Estándares ISO'),
         const SizedBox(height: 16),
         _buildCheckItem('Soporte Técnico 24/7'),
         const SizedBox(height: 16),

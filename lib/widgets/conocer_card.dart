@@ -23,7 +23,7 @@ class _ConocerCardState extends State<ConocerCard> {
             const Icon(Icons.account_balance, color: colorPrimary, size: 20),
             const SizedBox(width: 8),
             Text(
-              'ORGANISMO CERTIFICADOR',
+              'ESTÁNDARES DE COMPETENCIA',
               style: labelSmStyle(color: colorPrimary),
             ),
           ],
@@ -42,16 +42,46 @@ class _ConocerCardState extends State<ConocerCard> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       crossAxisCount: widget.isDesktopLayout ? 2 : 1,
-      childAspectRatio: widget.isDesktopLayout ? 4.5 : 5.5,
+      childAspectRatio: widget.isDesktopLayout ? 3.6 : 5.0,
       mainAxisSpacing: 16,
-      crossAxisSpacing: 32,
+      crossAxisSpacing: 24,
       children: [
-        _buildConocerStandard('EC0217.01 – Formación grupal'),
-        _buildConocerStandard('EC0076 – Evaluación de competencia'),
-        _buildConocerStandard('EC0301 – Diseño de cursos'),
-        _buildConocerStandard('EC0603 – Comunicación digital'),
-        _buildConocerStandard('EC0204 – Sesiones de Coaching'),
-        _buildConocerStandard('EC0366 – Formación en línea'),
+        _buildConocerStandard(
+          code: 'EC0217.01',
+          title: 'Formación presencial grupal',
+        ),
+        _buildConocerStandard(
+          code: 'EC0076',
+          title: 'Evaluación de competencias',
+        ),
+        _buildConocerStandard(
+          code: 'EC0301',
+          title: 'Diseño de cursos de formación',
+        ),
+        _buildConocerStandard(
+          code: 'EC0603',
+          title: 'Comunicación digital',
+        ),
+        _buildConocerStandard(
+          code: 'EC0204',
+          title: 'Sesiones de Coaching',
+        ),
+        _buildConocerStandard(
+          code: 'EC0366',
+          title: 'Desarrollo de cursos en línea',
+        ),
+        _buildConocerStandard(
+          code: 'EC0586.01',
+          title: 'Instalación de sistemas fotovoltaicos',
+          tooltip:
+              'Avala instalación en residencias, comercios e industria, desde cálculos y protecciones hasta montaje.',
+        ),
+        _buildConocerStandard(
+          code: 'EC1181',
+          title: 'Supervisión de sistemas fotovoltaicos (SFVI)',
+          tooltip:
+              'Supervisión de SFVI: revisión de diseño, seguridad, componentes mecánico-eléctricos y entrega.',
+        ),
       ],
     );
 
@@ -98,20 +128,65 @@ class _ConocerCardState extends State<ConocerCard> {
     );
   }
 
-  Widget _buildConocerStandard(String title) {
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(left: BorderSide(color: colorSecondary, width: 3)),
+  Widget _buildConocerStandard({
+    required String code,
+    required String title,
+    String? tooltip,
+  }) {
+    final Widget cardItem = Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(4),
+        border: const Border(
+          left: BorderSide(color: colorSecondary, width: 3),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
-      padding: const EdgeInsets.only(left: 16, top: 4, bottom: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       alignment: Alignment.centerLeft,
-      child: Text(
-        title,
-        style: bodyMdStyle(
-          color: colorOnBackground,
-          fontWeight: FontWeight.bold,
-        ).copyWith(fontSize: 14.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            code,
+            style: labelSmStyle(
+              color: colorPrimary,
+            ).copyWith(fontWeight: FontWeight.w800, fontSize: 12),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            style: bodyMdStyle(
+              color: colorOnBackground,
+              fontWeight: FontWeight.w600,
+            ).copyWith(fontSize: 13.0),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
       ),
     );
+
+    if (tooltip != null) {
+      return Tooltip(
+        message: tooltip,
+        padding: const EdgeInsets.all(12),
+        textStyle: bodyMdStyle(color: Colors.white, fontSize: 12),
+        decoration: BoxDecoration(
+          color: colorPrimary,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: cardItem,
+      );
+    }
+
+    return cardItem;
   }
 }

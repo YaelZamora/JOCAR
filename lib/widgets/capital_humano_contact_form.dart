@@ -18,7 +18,7 @@ class _CapitalHumanoContactFormState extends State<CapitalHumanoContactForm> {
 
   final List<String> _areas = [
     'Desarrollo de Capital Humano',
-    'Certificaciones ISO/CONOCER',
+    'Asesoría en Certificaciones (ISO / CONOCER)',
     'Medio Ambiente',
     'Ingeniería y Tecnología',
   ];
@@ -49,7 +49,7 @@ class _CapitalHumanoContactFormState extends State<CapitalHumanoContactForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Fast Communication',
+              'Contacto Directo',
               style: headlineMdStyle(color: colorPrimary),
             ),
             const SizedBox(height: 32),
@@ -88,7 +88,7 @@ class _CapitalHumanoContactFormState extends State<CapitalHumanoContactForm> {
               style: bodyMdStyle(color: colorOnBackground),
               keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(
-                labelText: 'EMAIL CORPORATIVO',
+                labelText: 'CORREO CORPORATIVO',
                 labelStyle: labelSmStyle(color: colorPrimary),
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 hintText: 'nombre@empresa.com',

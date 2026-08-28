@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:jocar_web/constants.dart';
 import 'package:jocar_web/widgets/angle_divider_top_clipper.dart';
@@ -20,6 +21,14 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
+  int _currentImageIndex = 0;
+  Timer? _carouselTimer;
+
+  final List<String> _carouselImages = const [
+    'assets/agentes_ia.jpg',
+    'assets/realidad_virtual.jpg',
+    'assets/infraestructura.png',
+  ];
 
   @override
   void initState() {
@@ -31,10 +40,24 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
     _animation = Tween<double>(begin: 0.0, end: 12.0).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
+
+    _startCarousel();
+  }
+
+  void _startCarousel() {
+    _carouselTimer = Timer.periodic(const Duration(seconds: 4), (timer) {
+      if (mounted) {
+        setState(() {
+          _currentImageIndex =
+              (_currentImageIndex + 1) % _carouselImages.length;
+        });
+      }
+    });
   }
 
   @override
   void dispose() {
+    _carouselTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -174,7 +197,7 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(
-            'DIGITAL TRANSFORMATION',
+            'TRANSFORMACIÓN DIGITAL',
             style: labelSmStyle(
               color: colorSecondaryContainer,
             ),
@@ -200,7 +223,7 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
           child: Text(
-            'Desarrollamos ecosistemas digitales robustos que transforman la complejidad operativa en ventajas competitivas mediante automatización y análisis predictivo.',
+            'Desarrollamos ecosistemas digitales robustos que transforman la complejidad operativa en ventajas competitivas mediante automatización, agentes autónomos y análisis predictivo.',
             style: bodyLgStyle(
               color: colorSurfaceContainerHighest.withValues(alpha: 0.8),
             ),
@@ -225,7 +248,7 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
               },
             ),
             _buildCutButton(
-              text: 'Ver Demo',
+              text: 'Solicitar Demostración',
               bgColor: Colors.transparent,
               textColor: colorSecondaryContainer,
               border: const BorderSide(
@@ -265,14 +288,22 @@ class _TecnologiaIaHeroSectionState extends State<TecnologiaIaHeroSection>
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Image.network(
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuDTmGBb7THDOJKTnM1wxzfukxG00fe1qi3Rq4IXp2j18fDk2edGeYOr0lvnu3gAMqd-kB86QjcdqmlhtcIapTnzxoqlrfomebx8pvxSbNo7owOys63CoRWWkbwV7MeH60WU5OTfNPul5FK0rLgvmNp-Wi9IRXA_J3ZlpdZTxYJ7a2R1mVxQ6temcUyr98aSkn88wL5f8a-rPNCVKm8qqNrr2oB5fJ1ZldDagrhrn95Vt88z9q1g-DUFYJvYflztli5OzlqnmQmP7hw',
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Container(
-            height: 350,
-            color: colorSurfaceContainer,
-            alignment: Alignment.center,
-            child: const Icon(Icons.broken_image, size: 64, color: colorPrimary),
+        child: SizedBox(
+          height: 380,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 1000),
+            switchInCurve: Curves.easeInOut,
+            switchOutCurve: Curves.easeInOut,
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              return FadeTransition(opacity: animation, child: child);
+            },
+            child: Image.asset(
+              _carouselImages[_currentImageIndex],
+              key: ValueKey<int>(_currentImageIndex),
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
           ),
         ),
       ),

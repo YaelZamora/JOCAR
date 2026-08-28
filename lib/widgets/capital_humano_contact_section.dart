@@ -55,11 +55,13 @@ class CapitalHumanoContactSection extends StatelessWidget {
             children: [
               const Icon(Icons.mail, color: colorSecondaryContainer, size: 24),
               const SizedBox(width: 16),
-              Text(
-                'contacto@jocar.com.mx',
-                style: bodyMdStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+              Expanded(
+                child: Text(
+                  'capacitacion@grupojocar.com.mx',
+                  style: bodyMdStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
