@@ -23,7 +23,6 @@ class _TecnologiaIaSoftwareCardState extends State<TecnologiaIaSoftwareCard> {
       onExit: (_) => setState(() => _isSoftwareHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
-        height: widget.isDesktop ? 450 : null,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(4),
@@ -35,14 +34,38 @@ class _TecnologiaIaSoftwareCardState extends State<TecnologiaIaSoftwareCard> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: _isSoftwareHovered ? 0.08 : 0.03),
+              color: Colors.black.withValues(
+                alpha: _isSoftwareHovered ? 0.08 : 0.03,
+              ),
               blurRadius: _isSoftwareHovered ? 20 : 10,
               offset: const Offset(0, 5),
             ),
           ],
         ),
         padding: const EdgeInsets.all(40),
-        child: _buildSoftwareContent(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.isDesktop)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(flex: 6, child: _buildSoftwareContent()),
+                  const SizedBox(width: 40),
+                  Expanded(flex: 5, child: _buildSoftwareImage()),
+                ],
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildSoftwareContent(),
+                  const SizedBox(height: 32),
+                  _buildSoftwareImage(),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -50,60 +73,40 @@ class _TecnologiaIaSoftwareCardState extends State<TecnologiaIaSoftwareCard> {
   Widget _buildSoftwareContent() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(
-              Icons.developer_mode,
-              size: 48,
-              color: colorPrimary,
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Desarrollo de Software',
-              style: headlineLgStyle(color: colorOnBackground),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Construimos soluciones digitales a la medida de los procesos críticos de su empresa.',
-              style: bodyMdStyle(color: colorOnSurfaceVariant),
-            ),
-          ],
+        const Icon(Icons.developer_mode, size: 48, color: colorPrimary),
+        const SizedBox(height: 24),
+        Text(
+          'Desarrollo de Software',
+          style: headlineLgStyle(color: colorOnBackground),
         ),
         const SizedBox(height: 24),
-        Column(
-          children: [
-            _buildBulletPoint(
-              boldPrefix: 'Sistemas ERP y CRM ',
-              suffix: 'personalizados para control total operativo.',
-            ),
-            const SizedBox(height: 16),
-            _buildBulletPoint(
-              boldPrefix: 'Herramientas a medida ',
-              suffix: 'para optimización de inventarios y logística.',
-            ),
-            const SizedBox(height: 16),
-            _buildBulletPoint(
-              boldPrefix: 'Centralización de flujos ',
-              suffix: 'de trabajo internos automatizados.',
-            ),
-          ],
+        _buildBulletPoint(
+          boldPrefix: 'Sistemas ERP y CRM ',
+          suffix: 'personalizados para control total operativo.',
+        ),
+        const SizedBox(height: 16),
+        _buildBulletPoint(
+          boldPrefix: 'Herramientas a medida ',
+          suffix: 'para optimización de inventarios y logística.',
+        ),
+        const SizedBox(height: 16),
+        _buildBulletPoint(
+          boldPrefix: 'Centralización de flujos ',
+          suffix: 'de trabajo internos automatizados.',
         ),
       ],
     );
   }
 
-  Widget _buildBulletPoint({required String boldPrefix, required String suffix}) {
+  Widget _buildBulletPoint({
+    required String boldPrefix,
+    required String suffix,
+  }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(
-          Icons.check_circle,
-          color: colorSecondary,
-          size: 20,
-        ),
+        const Icon(Icons.check_circle, color: colorSecondary, size: 20),
         const SizedBox(width: 12),
         Expanded(
           child: RichText(
@@ -120,6 +123,43 @@ class _TecnologiaIaSoftwareCardState extends State<TecnologiaIaSoftwareCard> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildSoftwareImage() {
+    //TODO: Quitar esto
+    return AnimatedScale(
+      scale: _isSoftwareHovered ? 1.03 : 1.0,
+      duration: const Duration(milliseconds: 300),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 15,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuA5HFUgeH_wdA4v3L9Vxtk8m2F83TwyTRx0fHSaOmfXvoPKjUmptgg0unEhv8kSJO6UOs_N4d_lHK86cwyQGPDHbBx0VgdfaNFwlo6TtedMvZ0LObg22_rkSKGUfO4muuH81Jdhz-s8AvFecZXaRtzsP5OOkoA-W1nacMNIEQXfbK-BNbOyePed0gXjnp6PpaO6q5kvY2nRQ1OzcjxQm0JembXNKGt_0PuSpRearsA_dSIgZMvrGW_VxJWyA3O0lIQcoecaN2zihIk',
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => Container(
+              height: 200,
+              color: colorSurfaceContainer,
+              alignment: Alignment.center,
+              child: const Icon(
+                Icons.broken_image,
+                size: 48,
+                color: colorPrimary,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

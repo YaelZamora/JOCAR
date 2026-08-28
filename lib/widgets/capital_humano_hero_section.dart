@@ -30,14 +30,6 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
     'assets/capital_humano_2.jpg',
   ];
 
-  final List<String> _captions = const [
-    'Equipos Certificados y Casos de Éxito',
-    'Capacitación Técnica en Aula y Habilidades',
-    'Operación Práctica y Seguridad en Montacargas',
-    'Entrenamiento en Alturas y Plataformas Genie',
-    'Seguridad e Higiene en Mantenimiento Industrial',
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -110,19 +102,14 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 6,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
             color: colorSecondaryContainer,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
             'TRANSFORMACIÓN ORGANIZACIONAL',
-            style: labelSmStyle(
-              color: colorOnSecondaryContainer,
-            ),
+            style: labelSmStyle(color: colorOnSecondaryContainer),
           ),
         ),
         const SizedBox(height: 24),
@@ -138,9 +125,7 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
           constraints: const BoxConstraints(maxWidth: 850),
           child: Text(
             'Impulsamos el potencial de su organización a través de programas integrales de capacitación, asesoría para certificación y cumplimiento normativo. Transformamos el talento en resultados estratégicos.',
-            style: bodyLgStyle(
-              color: Colors.white.withValues(alpha: 0.92),
-            ),
+            style: bodyLgStyle(color: Colors.white.withValues(alpha: 0.92)),
           ),
         ),
         const SizedBox(height: 40),
@@ -154,8 +139,7 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
               textColor: colorPrimary,
               onPressed: () {
                 widget.scrollController.animateTo(
-                  widget.scrollController.position.maxScrollExtent -
-                      600,
+                  widget.scrollController.position.maxScrollExtent - 600,
                   duration: const Duration(milliseconds: 800),
                   curve: Curves.easeInOut,
                 );
@@ -213,9 +197,9 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      colorPrimary.withValues(alpha: 0.96),
-                      colorPrimary.withValues(alpha: 0.82),
-                      colorPrimary.withValues(alpha: 0.30),
+                      colorPrimary.withValues(alpha: 0.9),
+                      colorPrimary.withValues(alpha: 0.6),
+                      colorPrimary.withValues(alpha: 0.3),
                       Colors.transparent,
                     ],
                     stops: const [0.0, 0.38, 0.72, 1.0],
@@ -246,50 +230,6 @@ class _CapitalHumanoHeroSectionState extends State<CapitalHumanoHeroSection> {
                 ),
               ),
             ),
-
-            // 4. Photo Caption Badge at Bottom-Right
-            if (widget.isDesktop)
-              Positioned(
-                right: 32,
-                bottom: 28,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.65),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.2),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.verified,
-                        color: colorSecondaryContainer,
-                        size: 14,
-                      ),
-                      const SizedBox(width: 8),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 400),
-                        child: Text(
-                          _captions[_currentImageIndex],
-                          key: ValueKey<int>(_currentImageIndex),
-                          style: labelSmStyle(
-                            color: Colors.white,
-                          ).copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
           ],
         ),
       ),

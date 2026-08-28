@@ -83,7 +83,7 @@ class CapitalHumanoEnvironmentalSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             child: AspectRatio(
               aspectRatio: 1.0,
-              child: Image.asset('assets/medio_ambiente.jpg', fit: BoxFit.cover),
+              child: Image.asset('assets/logistica.png', fit: BoxFit.cover),
             ),
           ),
         ),
@@ -123,7 +123,11 @@ class CapitalHumanoEnvironmentalSection extends StatelessWidget {
                     'Prevención de sanciones y clausuras operativas.',
                   ],
                 ),
-                Container(height: 24, width: 1, color: Colors.grey.withValues(alpha: 0.3)),
+                Container(
+                  height: 24,
+                  width: 1,
+                  color: Colors.grey.withValues(alpha: 0.3),
+                ),
                 _buildAgencyButton(
                   context: context,
                   label: 'SEMARNAT',
@@ -136,12 +140,17 @@ class CapitalHumanoEnvironmentalSection extends StatelessWidget {
                     'Asesoría técnica en autorizaciones de impacto ambiental.',
                   ],
                 ),
-                Container(height: 24, width: 1, color: Colors.grey.withValues(alpha: 0.3)),
+                Container(
+                  height: 24,
+                  width: 1,
+                  color: Colors.grey.withValues(alpha: 0.3),
+                ),
                 _buildAgencyButton(
                   context: context,
                   label: 'SSMAA',
                   title: 'Normatividad Estatal SSMAA & PROESPA',
-                  subtitle: 'Secretaría de Sustentabilidad, Medio Ambiente y Agua',
+                  subtitle:
+                      'Secretaría de Sustentabilidad, Medio Ambiente y Agua',
                   services: [
                     'Atención de inspecciones estatales por parte de PROESPA.',
                     'Elaboración de COA Estatal y diagnóstico de cumplimiento legal.',
@@ -226,7 +235,10 @@ class CapitalHumanoEnvironmentalSection extends StatelessWidget {
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: colorTertiaryContainer.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(6),
@@ -260,9 +272,9 @@ class CapitalHumanoEnvironmentalSection extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   subtitle,
-                  style: labelSmStyle(color: colorOnSurfaceVariant).copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: labelSmStyle(
+                    color: colorOnSurfaceVariant,
+                  ).copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 20),
                 const Divider(height: 1),
@@ -326,13 +338,11 @@ class _AgencyInteractiveButton extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _AgencyInteractiveButton({
-    required this.label,
-    required this.onTap,
-  });
+  const _AgencyInteractiveButton({required this.label, required this.onTap});
 
   @override
-  State<_AgencyInteractiveButton> createState() => _AgencyInteractiveButtonState();
+  State<_AgencyInteractiveButton> createState() =>
+      _AgencyInteractiveButtonState();
 }
 
 class _AgencyInteractiveButtonState extends State<_AgencyInteractiveButton> {
@@ -360,19 +370,21 @@ class _AgencyInteractiveButtonState extends State<_AgencyInteractiveButton> {
             children: [
               Text(
                 widget.label,
-                style: labelSmStyle(
-                  color: colorTertiaryContainer,
-                ).copyWith(
+                style: labelSmStyle(color: colorTertiaryContainer).copyWith(
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
-                  decoration: _isHovered ? TextDecoration.underline : TextDecoration.none,
+                  decoration: _isHovered
+                      ? TextDecoration.underline
+                      : TextDecoration.none,
                 ),
               ),
               const SizedBox(width: 4),
               Icon(
                 Icons.info_outline,
                 size: 14,
-                color: colorTertiaryContainer.withValues(alpha: _isHovered ? 1.0 : 0.6),
+                color: colorTertiaryContainer.withValues(
+                  alpha: _isHovered ? 1.0 : 0.6,
+                ),
               ),
             ],
           ),

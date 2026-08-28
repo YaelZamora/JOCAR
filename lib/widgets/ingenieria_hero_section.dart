@@ -29,13 +29,6 @@ class _IngenieriaHeroSectionState extends State<IngenieriaHeroSection> {
     'assets/ingenieria_4.jpg',
   ];
 
-  final List<String> _captions = const [
-    'Estructuras Metálicas, Soldadura y Ensamble Industrial',
-    'Diagnóstico Eléctrico y Centros de Carga',
-    'Supervisión de Inversores Fotovoltaicos y Tableros',
-    'Instalación de Protecciones y Sistemas Solares',
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -66,19 +59,14 @@ class _IngenieriaHeroSectionState extends State<IngenieriaHeroSection> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 6,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
             color: colorSecondaryContainer,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
             'SERVICIOS INDUSTRIALES',
-            style: labelSmStyle(
-              color: colorOnSecondaryContainer,
-            ),
+            style: labelSmStyle(color: colorOnSecondaryContainer),
           ),
         ),
         const SizedBox(height: 24),
@@ -94,9 +82,7 @@ class _IngenieriaHeroSectionState extends State<IngenieriaHeroSection> {
           constraints: const BoxConstraints(maxWidth: 620),
           child: Text(
             'Soluciones integrales de infraestructura, mantenimiento y diseño técnico para plantas industriales y entornos corporativos de alta demanda.',
-            style: bodyLgStyle(
-              color: Colors.white.withValues(alpha: 0.92),
-            ),
+            style: bodyLgStyle(color: Colors.white.withValues(alpha: 0.92)),
           ),
         ),
         const SizedBox(height: 40),
@@ -199,50 +185,6 @@ class _IngenieriaHeroSectionState extends State<IngenieriaHeroSection> {
                 ),
               ),
             ),
-
-            // 4. Photo Caption Badge at Bottom-Right
-            if (widget.isDesktop)
-              Positioned(
-                right: 32,
-                bottom: 28,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.65),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.2),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.camera_alt_outlined,
-                        color: colorSecondaryContainer,
-                        size: 14,
-                      ),
-                      const SizedBox(width: 8),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 400),
-                        child: Text(
-                          _captions[_currentImageIndex],
-                          key: ValueKey<int>(_currentImageIndex),
-                          style: labelSmStyle(
-                            color: Colors.white,
-                          ).copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
           ],
         ),
       ),
